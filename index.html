@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الزعيم لزينة السيارات</title>
+    
+    <!-- Font Awesome 6.5.1 (Latest) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+           ========================================
+           إعدادات الألوان والهوية (Brand Colors)
+           ========================================
+        */
+        :root {
+            --bg-color: #041b3a;
+            --text-color: #ffffff;
+            --brand-blue: #053d63; /* Blue for 'الزعيم' */
+            --snapchat-color: #FFFC00;
+            --snapchat-text: #000000;
+            --whatsapp-color: #25D366;
+            --tiktok-color: #000000;
+            --maps-color: #4285F4;
+            --call-color: #3498db;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(26, 58, 95, 0.8) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(10, 25, 47, 0.8) 0%, transparent 40%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseAvatar {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            margin-bottom: 35px;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulseAvatar 3s infinite;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .highlight-blue {
+            color: var(--brand-blue);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #b0c4de;
+            opacity: 0.9;
+            max-width: 80%;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        /* Links Section */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 25px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+            opacity: 0; /* for staggered animation */
+        }
+
+        .link-item:hover {
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .link-item i:first-child {
+            font-size: 1.5rem;
+            width: 30px;
+        }
+
+        .link-item .arrow {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Brand Colors */
+        .link-maps { background-color: var(--maps-color); color: white; }
+        .link-snapchat { background-color: var(--snapchat-color); color: var(--snapchat-text); }
+        .link-contact { background-color: var(--glass-bg); color: white; backdrop-filter: blur(10px); }
+        .link-tiktok { 
+            background-color: var(--tiktok-color); 
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer Section */
+        .footer-container {
+            width: 100%;
+            overflow: hidden;
+            margin-top: 30px;
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-text {
+            font-size: 1.6rem;
+            font-weight: 900;
+            white-space: nowrap;
+            display: inline-block;
+            color: var(--brand-blue);
+            text-shadow: 0 0 15px rgba(52, 152, 219, 0.4);
+            animation: marquee 10s linear infinite;
+        }
+
+        /* Modal / Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #112240, #0a192f);
+            padding: 35px 25px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .modal-title {
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .modal-btn i { margin-left: 12px; font-size: 1.3rem; }
+        .btn-whatsapp { background-color: var(--whatsapp-color); }
+        .btn-call { background-color: var(--call-color); }
+
+        .close-modal {
+            margin-top: 20px;
+            display: inline-block;
+            color: #8892b0;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 10px;
+        }
+
+        /* Staggered Animation Delay */
+        .links-container a:nth-child(1) { animation: fadeInUp 0.5s 0.2s forwards; }
+        .links-container a:nth-child(2) { animation: fadeInUp 0.5s 0.3s forwards; }
+        .links-container a:nth-child(3) { animation: fadeInUp 0.5s 0.4s forwards; }
+        .links-container a:nth-child(4) { animation: fadeInUp 0.5s 0.5s forwards; }
+    </style>
+</head>
+<body>
+
+    <!-- 
+       ========================================
+       تعديل البيانات من هنا بسهولة
+       ========================================
+    -->
+    <script>
+        const SITE_CONFIG = {
+            brandName: "الزعيم",
+            serviceName: "لزينة السيارات",
+            subtitle: "جميع روابط التواصل الالكتروني وموقع المحل",
+            avatarSrc: "IMG-20260415-WA0004.webp", // رابط صورة الافتار
+            locationUrl: "https://maps.app.goo.gl/wAb76bYQPLWRC6KC9", // ضع رابط قوقل ماب هنا
+            snapchatUser: "m2n1.6",          // يوزر السناب
+            tiktokUser: "alz_3m",              // يوزر التيك توك
+            phoneNumber: "966563150293",           // رقم الجوال (بدون +)
+            footerText: "تنورونا مرا تزورونا كل مرا 🤩"
+        };
+    </script>
+
+    <div class="container animate-in">
+        <!-- Header Section -->
+        <header class="profile-header">
+            <div class="avatar-container">
+                <img src="IMG-20260415-WA0004.webp" alt="Logo" class="avatar" id="site-logo" onerror="this.src='https://ui-avatars.com/api/?name=Z&background=041b3a&color=fff&size=128'">
+            </div>
+            <h1 id="site-name">
+                <span class="highlight-blue" id="brand-text">الزعيم</span>
+                <span id="service-text">لزينة السيارات</span>
+            </h1>
+            <p class="subtitle" id="site-subtitle">جميع روابط التواصل الالكتروني وموقع المحل</p>
+        </header>
+
+        <!-- Links Section -->
+        <div class="links-container">
+            <!-- 1. Location -->
+            <a href="#" id="link-location" target="_blank" class="link-item link-maps">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>موقع المحل</span>
+                <i class="fa-solid fa-chevron-left arrow"></i>
+            </a>
+
+            <!-- 2. Snapchat -->
+            <a href="#" id="link-snapchat" target="_blank" class="link-item link-snapchat">
+                <i class="fa-brands fa-snapchat"></i>
+                <span>سناب المحل</span>
+                <i class="fa-solid fa-chevron-left arrow"></i>
+            </a>
+
+            <!-- 3. Contact -->
+            <a href="javascript:void(0)" onclick="openModal()" class="link-item link-contact">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>رقم التواصل</span>
+                <i class="fa-solid fa-chevron-left arrow"></i>
+            </a>
+
+            <!-- 4. TikTok -->
+            <a href="#" id="link-tiktok" target="_blank" class="link-item link-tiktok">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>التيك توك</span>
+                <i class="fa-solid fa-chevron-left arrow"></i>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-container">
+            <footer class="footer-text" id="site-footer">
+                تنورونا مرا تزورونا كل مرا
+            </footer>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">تواصل معنا الآن</h3>
+            
+            <a href="#" id="modal-whatsapp" target="_blank" class="modal-btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                واتساب
+            </a>
+            
+            <a href="#" id="modal-call" class="modal-btn btn-call">
+                <i class="fa-solid fa-phone-volume"></i>
+                اتصال مباشر
+            </a>
+            
+            <div class="close-modal" onclick="closeModal()">إغلاق</div>
+        </div>
+    </div>
+
+    <!-- Logic to apply CONFIG -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply text
+            document.getElementById('brand-text').innerText = SITE_CONFIG.brandName;
+            document.getElementById('service-text').innerText = " " + SITE_CONFIG.serviceName;
+            document.getElementById('site-subtitle').innerText = SITE_CONFIG.subtitle;
+            document.getElementById('site-footer').innerText = SITE_CONFIG.footerText;
+
+            // Apply Avatar
+            if (SITE_CONFIG.avatarSrc) {
+                document.getElementById('site-logo').src = SITE_CONFIG.avatarSrc;
+            }
+
+            // Apply Links
+            document.getElementById('link-location').href = SITE_CONFIG.locationUrl;
+            document.getElementById('link-snapchat').href = `https://www.snapchat.com/add/${SITE_CONFIG.snapchatUser}`;
+            document.getElementById('link-tiktok').href = `https://www.tiktok.com/@${SITE_CONFIG.tiktokUser}`;
+            
+            // Modal Links
+            document.getElementById('modal-whatsapp').href = `https://wa.me/${SITE_CONFIG.phoneNumber}`;
+            document.getElementById('modal-call').href = `tel:${SITE_CONFIG.phoneNumber}`;
+        });
+
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('contactModal');
+            if (event.target == modal) closeModal();
+        }
+    </script>
+
+</body>
+</html>
